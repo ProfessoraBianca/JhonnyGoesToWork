@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhonny Goes to Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <div id="dashboard">
+      <span id="score">SCORE: 0</span>
+      <span id="time">TIME: 00:00</span>
+    </div>
+    <canvas id="game-canvas" width="898" height="506"></canvas>
+<div id="message-screen" class="active">
+  <img
+    id="message-image"
+    src="assets/bandeira.png"
+    style="width: 300px; border-radius: 5%;"
+    alt=""
+  >
+  <h1 id="message-title">Jhonny Goes to Work</h1>
+  <p id="message-text">Desvie da carteira de trabalho e mantenha o gordinho desempregado</p>
+  <button id="start-button">START GAME</button>
+</div>
+    <div id="audio-controls">
+      <button id="mute-btn">🔊</button>
+      <input
+        type="range"
+        id="volume-slider"
+        min="0"
+        max="1"
+        step="0.05"
+      />
+    </div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

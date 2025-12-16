@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Press Start 2P", monospace;
+  color: #f8f8f8;
+}
+html {
+background-image: url("assets/fundo.jpg");
+  background-size: 1024px 572px ;
+}
+body {
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0px,
+    rgba(0, 0, 0, 0.28) 1px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  mix-blend-mode: multiply;
+}
+#game-container {
+  position: relative;
+  background: #2a2a2a;
+  padding: 12px;
+  transform: scale(1.2);
+  border: 6px solid #f8f8f8;
+  box-shadow:
+    0 0 0 6px #000,
+    0 0 0 12px #7c7c7c,
+    0 16px 32px rgba(0, 0, 0, 0.85);
+}
+#dashboard {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #000;
+  border: 4px solid #f8f8f8;
+  font-size: 10px;
+}
+#game-canvas {
+  display: block;
+  background: #000;
+  border: 4px solid #f8f8f8;
+}
+#audio-controls {
+  margin-top: 12px;
+  padding: 8px;
+  background: #000;
+  border: 4px solid #f8f8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+#audio-controls button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+  background: #2a2a2a;
+  color: #f8f8f8;
+  border: 4px solid #f8f8f8;
+  cursor: pointer;
+}
+#audio-controls button:hover {
+  background: #444;
+}
+#audio-controls input[type="range"] {
+  width: 120px;
+  height: 8px;
+  appearance: none;
+  background: #2a2a2a;
+  border: 2px solid #f8f8f8;
+}
+#audio-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 16px;
+  background: #f8f8f8;
+  cursor: pointer;
+}
+#message-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 10;
+}
+#message-screen.active {
+  display: flex;
+}
+#message-screen h1 {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+#message-screen p {
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+#message-screen button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 8px 16px;
+  background: #2a2a2a;
+  color: #f8f8f8;
+  border: 4px solid #f8f8f8;
+  cursor: pointer;
+}
+#message-screen button:hover {
+  background: #444;
+}
